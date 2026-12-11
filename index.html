@@ -178,9 +178,9 @@ footer a{color:#fff}
 <section class="band" id="prijzen"><div class="wrap">
 <div class="head"><p class="tagline">Prijzen</p><h2>Eén boek, of meer om uit te delen</h2></div>
 <div class="prices">
-<article class="price"><h3>1 boek</h3><p class="amount grad">€ 49,99</p><p>Het boek voor de held zelf.</p><a class="btn" href="https://tally.so/r/RWzDRd?bron=site">Bedenk het verhaal</a></article>
-<article class="price best"><span class="tag">Meest gekozen</span><h3>5 boeken</h3><p class="amount grad">€ 89,99</p><p>Vijf keer hetzelfde boek, € 18 per stuk. Voor opa en oma, de juf, of om te bewaren.</p><a class="btn" href="https://tally.so/r/RWzDRd?bron=site">Bedenk het verhaal</a></article>
-<article class="price"><h3>10 boeken</h3><p class="amount grad">€ 119,99</p><p>Tien keer hetzelfde boek, € 12 per stuk. Voor de hele familie, of om uit te delen op school of de opvang.</p><a class="btn" href="https://tally.so/r/RWzDRd?bron=site">Bedenk het verhaal</a></article>
+<article class="price"><h3>1 boek</h3><p class="amount grad">€ 49,99</p><p>Het boek voor de held zelf.</p><a class="btn" href="https://tally.so/r/RWzDRd?bron=site&amp;aantal=1%20boek%20-%20%E2%82%AC%2049%2C99" data-aantal="1 boek - € 49,99">Bedenk het verhaal</a></article>
+<article class="price best"><span class="tag">Meest gekozen</span><h3>5 boeken</h3><p class="amount grad">€ 89,99</p><p>Vijf keer hetzelfde boek, € 18 per stuk. Voor opa en oma, de juf, of om te bewaren.</p><a class="btn" href="https://tally.so/r/RWzDRd?bron=site&amp;aantal=5%20boeken%20-%20%E2%82%AC%2089%2C99%20%28%E2%82%AC%2018%20per%20boek%3A%20voor%20opa%27s%20en%20oma%27s%2C%20en%20om%20te%20bewaren%29" data-aantal="5 boeken - € 89,99 (€ 18 per boek: voor opa&#x27;s en oma&#x27;s, en om te bewaren)">Bedenk het verhaal</a></article>
+<article class="price"><h3>10 boeken</h3><p class="amount grad">€ 119,99</p><p>Tien keer hetzelfde boek, € 12 per stuk. Voor de hele familie, of om uit te delen op school of de opvang.</p><a class="btn" href="https://tally.so/r/RWzDRd?bron=site&amp;aantal=10%20boeken%20-%20%E2%82%AC%20119%2C99%20%28%E2%82%AC%2012%20per%20boek%3A%20voor%20de%20hele%20familie%29" data-aantal="10 boeken - € 119,99 (€ 12 per boek: voor de hele familie)">Bedenk het verhaal</a></article>
 </div>
 <p class="incl">Inclusief verzending binnen Nederland.</p>
 </div></section>
@@ -230,7 +230,8 @@ document.addEventListener('click',e=>{
 const a=e.target.closest('a[href^="https://tally.so/r/"]');
 if(!a||!window.Tally||!window.Tally.openPopup)return;
 e.preventDefault();
-try{window.Tally.openPopup('RWzDRd',{layout:'modal',width:720,overlay:true,hiddenFields:{bron:'site'}});}catch(err){location.href=a.href;}
+try{const hf={bron:'site'};if(a.dataset.aantal)hf.aantal=a.dataset.aantal;
+window.Tally.openPopup('RWzDRd',{layout:'modal',width:720,overlay:true,hiddenFields:hf});}catch(err){location.href=a.href;}
 });
 }
 </script>
