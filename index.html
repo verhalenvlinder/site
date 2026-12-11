@@ -218,5 +218,17 @@ footer a{color:#fff}
 <span>VerhalenVlinder.nl · info@verhalenvlinder.nl</span>
 <span><a href="algemene-voorwaarden.pdf">Algemene voorwaarden</a> · <a href="#privacy">Privacy</a></span>
 </div></footer>
+<script src="https://tally.so/widgets/embed.js" async></script>
+<script>
+{
+/* Bestelknoppen openen het Tally-formulier als venster op de site; zonder script werkt de gewone link */
+document.addEventListener('click',e=>{
+const a=e.target.closest('a[href^="https://tally.so/r/"]');
+if(!a||!window.Tally||!window.Tally.openPopup)return;
+e.preventDefault();
+try{window.Tally.openPopup('RWzDRd',{layout:'modal',width:720,overlay:true,hiddenFields:{bron:'site'}});}catch(err){location.href=a.href;}
+});
+}
+</script>
 </body>
 </html>
